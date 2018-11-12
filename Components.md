@@ -36,3 +36,24 @@ getCommand("editconfig").setExecutor(command);
 ```
 
 Now you should be able to type something like: /editconfig get config.path to get a value or whatever other commands you used.
+
+
+## BackupComponent
+This component allows you to back up your config file. It is a much more simple component than LiveEditCommandComponent and it's constructor will look like this:
+
+`BackupComponent backup = new BackupComponent(config);`
+
+The constructor paramaters are:
+
+* **EasyConfig config:** This is the EasyConfig object which this component becomes binded to and sets what config file this backup will work with.
+
+In order to backup our config file we only need to call the backup() function which can take a boolean that indicates whether backup file should be saved with the date of backup in the file name.
+
+```
+BackupComponent backup = new BackupComponent(config);
+
+backup.backup(); //Creates backup file nameOfConfig-backup.yml
+backup.backup(true); //Creates backup file nameOfConfig-backup-6-4-1776.yml
+```
+
+You can also clean up config files before a LocalDate object using cleanUpBeforeDate(date).
