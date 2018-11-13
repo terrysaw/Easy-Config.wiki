@@ -57,3 +57,28 @@ backup.backup(true); //Creates backup file nameOfConfig-backup-6-4-1776.yml
 ```
 
 You can also clean up config files before a LocalDate object using cleanUpBeforeDate(date).
+
+## BackupRunnableComponent
+This component gives you a BukkitRunnable which can be scheduled with Bukkit schedulers to automatically backup regularly.
+
+```
+BackupRunnableComponent backupRunnableComponent = new BackupRunnableComponent(config, backup);
+```
+
+The constructor paramaters are:
+
+* **EasyConfig config:** This is the EasyConfig object which this component becomes binded to and sets what config file this component will work with.
+* **BackupComponent backup:** The backup component necessary for the runnable.
+
+Now you simply call getRunnable():
+
+```
+BukkitRunnable backupRunnable = backupRunnableComponent.getRunnable(func, date);
+```
+
+The parameters for this function are:
+
+* **Runnable callback:** Function callback called every time runnable is executed. Can be null if not necessary.
+* **Boolean date:** Boolean determines whether backup files use date or not.
+
+Once you have this BukkitRunnable you can [use](https://bukkit.gamepedia.com/Scheduler_Programming) it like any other BukkitRunnable.
